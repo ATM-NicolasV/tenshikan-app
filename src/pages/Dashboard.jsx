@@ -46,7 +46,7 @@ export default function Dashboard({ go }) {
         <Stat label="Adhérents actifs" value={kpi.adherents} tone="bleu" />
         <Stat label="Licences validées" value={kpi.licencesValidees} tone="vert" />
         <Stat label="Dossiers en attente" value={kpi.enAttente} tone="orange" />
-        <Stat label="Certificats à surveiller" value={kpi.certsAlerte} tone="rouge" />
+        <Stat label={`${s.settings.certificatLabel}s à surveiller`} value={kpi.certsAlerte} tone="rouge" />
         <Stat label="Recettes encaissées" value={fmtEuro(kpi.recette)} tone="vert" />
         <Stat label="Impayés" value={fmtEuro(kpi.impayes)} tone="rouge" />
       </div>

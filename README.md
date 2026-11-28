@@ -19,6 +19,12 @@ L'écran de connexion propose des boutons de connexion démo. Depuis la fiche d'
 
 > ⚠️ Mode démo : l'authentification est locale (hash simple en `localStorage`), sans sécurité réelle. Brancher Supabase Auth pour la production.
 
+## Modèles de sport (pluridisciplinaire)
+
+Page **⚙️ Modèles** (Bureau) : 13 modèles génériques prêts à l'emploi — Multisports/Associatif, Judo/Jujitsu, Aïkido, Karaté, Krav-Maga, Taekwondo, Danse, Tennis, Sports collectifs, Sports de raquette, Gym/Fitness/Pilates, Athlétisme, Natation.
+
+Appliquer un modèle reconfigure automatiquement : catégories d'âge, sections/équipes, types de licences, tarifs (cotisation + licence) et exigence/intitulé du certificat de santé — **sans toucher aux adhérents existants**. Tout est ensuite ajustable dans l'éditeur de configuration (nom du club, saison, listes éditables).
+
 ## Fonctionnalités
 
 - **Tableau de bord** : KPIs (adhérents, licences validées, recettes, impayés) + alertes automatiques (certificats expirés/expirants, paiements en attente, licences à valider).
