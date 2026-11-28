@@ -5,8 +5,6 @@ import { fmtDate } from '../utils'
 
 const TONES = { validee: 'vert', demandee: 'orange', brouillon: 'gris', refusee: 'rouge' }
 const LABELS = { validee: 'Validée', demandee: 'En attente', brouillon: 'Brouillon', refusee: 'Refusée' }
-const TYPES = ['Loisir', 'Compétition', 'École de sport', 'Entraîneur', 'Dirigeant']
-
 function NewLicence({ onClose }) {
   const s = useStore()
   const [f, setF] = useState({ memberId: s.members[0]?.id || '', type: 'Loisir' })
@@ -24,7 +22,7 @@ function NewLicence({ onClose }) {
       </Field>
       <Field label="Type de licence">
         <select value={f.type} onChange={(e) => setF((f) => ({ ...f, type: e.target.value }))}>
-          {TYPES.map((t) => <option key={t}>{t}</option>)}
+          {s.settings.typesLicence.map((t) => <option key={t}>{t}</option>)}
         </select>
       </Field>
       <div className="form-actions">

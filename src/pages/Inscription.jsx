@@ -3,8 +3,6 @@ import { useStore } from '../store'
 import { Field } from '../components'
 import { fmtEuro } from '../utils'
 
-const CATEGORIES = ['U9', 'U11', 'U13', 'U15', 'U17', 'U19', 'Séniors', 'Vétérans', 'Loisirs']
-
 const EMPTY = {
   prenom: '', nom: '', dateNaissance: '', categorie: 'Séniors', section: '',
   adresse: '', tel: '', email: '', contactUrgence: '', telUrgence: '',
@@ -57,7 +55,7 @@ export default function Inscription() {
           <Field label="Date de naissance"><input type="date" value={f.dateNaissance} onChange={set('dateNaissance')} /></Field>
           <Field label="Catégorie">
             <select value={f.categorie} onChange={set('categorie')}>
-              {CATEGORIES.map((c) => <option key={c}>{c}</option>)}
+              {s.settings.categories.map((c) => <option key={c}>{c}</option>)}
             </select>
           </Field>
           <Field label="Section / équipe"><input value={f.section} onChange={set('section')} /></Field>
@@ -72,13 +70,13 @@ export default function Inscription() {
         <div className="form-grid">
           <Field label="Type de licence">
             <select value={f.licenceType} onChange={set('licenceType')}>
-              {['Loisir', 'Compétition', 'École de sport', 'Entraîneur', 'Dirigeant'].map((t) => <option key={t}>{t}</option>)}
+              {s.settings.typesLicence.map((t) => <option key={t}>{t}</option>)}
             </select>
           </Field>
-          <Field label="Certificat médical">
+          <Field label={s.settings.certificatLabel}>
             <label className="check">
               <input type="checkbox" checked={f.certificatFourni} onChange={set('certificatFourni')} />
-              <span>Le certificat médical est déposé aujourd’hui</span>
+              <span>Le {s.settings.certificatLabel.toLowerCase()} est déposé aujourd’hui{s.settings.certificatRequis ? '' : ' (facultatif)'}</span>
             </label>
           </Field>
         </div>
