@@ -1,4 +1,5 @@
 import { createContext, useContext, useEffect, useMemo, useState } from 'react'
+import { modeleById } from './modeles'
 
 const STORAGE_KEY = 'club-manager-state-v2'
 const SAISON = '2025-2026'
@@ -26,7 +27,14 @@ function seed() {
   const in20 = new Date(Date.now() + 20 * 864e5).toISOString().slice(0, 10)
   const past = new Date(Date.now() - 30 * 864e5).toISOString().slice(0, 10)
   return {
-    settings: { clubName: 'AS Exemple', saison: SAISON, cotisation: 120, tarifLicence: 65 },
+    settings: {
+      clubName: 'AS Exemple', saison: SAISON, modeleId: 'multisports',
+      cotisation: 120, tarifLicence: 65,
+      categories: ['U9', 'U11', 'U13', 'U15', 'U17', 'U19', 'Séniors', 'Vétérans', 'Loisirs'],
+      sections: ['Équipe 1', 'Équipe 2', 'Loisir', 'Compétition'],
+      typesLicence: ['Loisir', 'Compétition', 'École de sport', 'Entraîneur', 'Dirigeant'],
+      certificatRequis: true, certificatLabel: 'Certificat médical',
+    },
     members: [
       { id: m1, prenom: 'Léa', nom: 'Martin', email: 'lea.martin@mail.fr', tel: '06 12 34 56 78', dateNaissance: '2009-04-12', categorie: 'U17', section: 'Équipe 1', statut: 'actif', createdAt: now() },
       { id: m2, prenom: 'Hugo', nom: 'Bernard', email: 'hugo.bernard@mail.fr', tel: '06 23 45 67 89', dateNaissance: '1998-09-03', categorie: 'Séniors', section: 'Équipe 1', statut: 'actif', createdAt: now() },
@@ -90,8 +98,11 @@ function load() {
     const old = localStorage.getItem('club-manager-state-v1')
     if (old) {
       const s = JSON.parse(old)
-      return { ...seed(), ...s, session: null, users: seed().users }
+      const base = seed()
+      return { ...base, ...s, settings: { ...base.settings, ...s.settings }, session: null, users: base.users }
     }
+    const s = JSON.parse(raw)
+    return { ...s, settings: { ...seed().settings, ...s.settings } }
   } catch { /* données corrompues : on repart du jeu de démo */ }
   return seed()
 }
@@ -159,6 +170,27 @@ export function StoreProvider({ children }) {
         if (!m || !m.email || s.users.some((u) => u.email.toLowerCase() === m.email.toLowerCase())) return s
         s.users.push({ id: uid(), email: m.email, pass: hash('demo'), role: 'adherent', memberId, actif: true, createdAt: now() })
         notify(s, 'Compte adhérent créé', `Un compte a été créé pour ${m.prenom} ${m.nom} (mot de passe initial : demo).`, 'info')
+        return s
+      }),
+
+      // ---- modèles & configuration ----
+      applyModele: (id) => patch((s) => {
+        const mo = modeleById(id)
+        s.settings = {
+          ...s.settings, modeleId: id,
+          categories: [...mo.categories], sections: [...mo.sections], typesLicence: [...mo.typesLicence],
+          cotisation: mo.cotisation, tarifLicence: mo.tarifLicence,
+          certificatRequis: mo.certificatRequis, certificatLabel: mo.certificatLabel,
+        }
+        notify(s, 'Modèle appliqué ⚙️', `Modèle « ${mo.nom} » : catégories, sections, types de licences et tarifs mis à jour. Les adhérents existants sont conservés.`, 'info')
+        return s
+      }),
+      updateSettings: (p) => patch((s) => {
+        s.settings = { ...s.settings, ...p }
+        return s
+      }),
+      setSettingList: (key, list) => patch((s) => {
+        s.settings[key] = list
         return s
       }),
 

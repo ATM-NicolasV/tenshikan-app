@@ -12,6 +12,7 @@ import News from './pages/News'
 import Notifications from './pages/Notifications'
 import Portal from './pages/Portal'
 import Users from './pages/Users'
+import Modeles from './pages/Modeles'
 
 const ADMIN_NAV = [
   { id: 'dashboard', label: 'Tableau de bord', icon: '🏠' },
@@ -24,6 +25,7 @@ const ADMIN_NAV = [
   { id: 'chat', label: 'Chat', icon: '💬' },
   { id: 'notifications', label: 'Notifications', icon: '🔔' },
   { id: 'utilisateurs', label: 'Utilisateurs', icon: '🔐' },
+  { id: 'modeles', label: 'Modèles', icon: '⚙️' },
 ]
 
 const MEMBER_NAV = [
@@ -45,6 +47,7 @@ const PAGES = {
   notifications: Notifications,
   portal: Portal,
   utilisateurs: Users,
+  modeles: Modeles,
 }
 
 const currentHash = () => (location.hash.replace('#/', '') || '')

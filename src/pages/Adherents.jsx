@@ -3,9 +3,8 @@ import { useStore } from '../store'
 import { Badge, Modal, Field, Empty } from '../components'
 import { fmtDate, fmtEuro, initials } from '../utils'
 
-const CATEGORIES = ['U9', 'U11', 'U13', 'U15', 'U17', 'U19', 'Séniors', 'Vétérans', 'Loisirs']
-
 function MemberForm({ initial = {}, onSubmit, onCancel, title }) {
+  const s = useStore()
   const [f, setF] = useState({
     prenom: initial.prenom || '', nom: initial.nom || '', email: initial.email || '',
     tel: initial.tel || '', dateNaissance: initial.dateNaissance || '',
@@ -23,10 +22,15 @@ function MemberForm({ initial = {}, onSubmit, onCancel, title }) {
         <Field label="Date de naissance"><input type="date" value={f.dateNaissance} onChange={set('dateNaissance')} /></Field>
         <Field label="Catégorie">
           <select value={f.categorie} onChange={set('categorie')}>
-            {CATEGORIES.map((c) => <option key={c}>{c}</option>)}
+            {s.settings.categories.map((c) => <option key={c}>{c}</option>)}
           </select>
         </Field>
-        <Field label="Section / équipe"><input value={f.section} onChange={set('section')} placeholder="Équipe 1…" /></Field>
+        <Field label="Section / équipe">
+          <input value={f.section} onChange={set('section')} list="sections-list" placeholder="Équipe 1…" />
+          <datalist id="sections-list">
+            {s.settings.sections.map((c) => <option key={c} value={c} />)}
+          </datalist>
+        </Field>
         <Field label="Téléphone"><input value={f.tel} onChange={set('tel')} /></Field>
         <Field label="E-mail"><input type="email" value={f.email} onChange={set('email')} /></Field>
         <Field label="Adresse"><input value={f.adresse} onChange={set('adresse')} /></Field>
@@ -142,7 +146,7 @@ export function FichePrint({ m, onClose }) {
             <tr><th>E-mail</th><td>{m.email || '—'}</td></tr>
             <tr><th>Contact d’urgence</th><td>{m.contactUrgence || '—'} {m.telUrgence ? `(${m.telUrgence})` : ''}</td></tr>
             <tr><th>Cotisation</th><td>{fmtEuro(s.settings.cotisation)}</td></tr>
-            <tr><th>Certificat médical</th><td>{cert ? `Déposé — valable jusqu’au ${fmtDate(cert.dateExpiration)}` : 'À fournir'}</td></tr>
+            <tr><th>{s.settings.certificatLabel}</th><td>{cert ? `Déposé — valable jusqu’au ${fmtDate(cert.dateExpiration)}` : (s.settings.certificatRequis ? 'À fournir' : 'Facultatif')}</td></tr>
             <tr><th>Observations</th><td>{m.notes || '—'}</td></tr>
           </tbody>
         </table>
@@ -192,7 +196,7 @@ export default function Adherents() {
         <input placeholder="Rechercher nom, prénom, e-mail…" value={q} onChange={(e) => setQ(e.target.value)} />
         <select value={cat} onChange={(e) => setCat(e.target.value)}>
           <option value="">Toutes catégories</option>
-          {CATEGORIES.map((c) => <option key={c}>{c}</option>)}
+          {s.settings.categories.map((c) => <option key={c}>{c}</option>)}
         </select>
       </div>
 

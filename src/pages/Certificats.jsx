@@ -59,7 +59,7 @@ export default function Certificats() {
   return (
     <div className="page">
       <div className="page-head">
-        <h2>Certificats médicaux</h2>
+        <h2>{s.settings.certificatLabel}</h2>
         <button className="btn" onClick={() => setAdding(true)}>+ Certificat</button>
       </div>
 
@@ -70,7 +70,7 @@ export default function Certificats() {
       </div>
 
       {rows.length === 0 ? (
-        <Empty icon="🩺">Aucun certificat pour ce filtre.</Empty>
+        <Empty icon="🩺">Aucun {s.settings.certificatLabel.toLowerCase()} pour ce filtre.</Empty>
       ) : (
         <div className="list">
           {rows.map(({ m, st, c, jours }) => (
