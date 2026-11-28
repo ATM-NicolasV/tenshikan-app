@@ -7,7 +7,10 @@ const ICONS = { licence: '🪪', paiement: '💳', certificat: '🩺', news: '�
 
 export default function Notifications() {
   const s = useStore()
-  const nonLues = s.notifications.filter((n) => !n.lu).length
+  const visibles = s.notifications.filter((n) =>
+    s.isAdmin || n.type === 'news' || n.memberId === s.myMemberId
+  )
+  const nonLues = visibles.filter((n) => !n.lu).length
 
   useEffect(() => {
     if (!('Notification' in window)) return
@@ -26,15 +29,17 @@ export default function Notifications() {
         <h2>🔔 Notifications {nonLues > 0 && <span className="count">{nonLues}</span>}</h2>
         <div className="row-actions">
           <button className="btn btn-ghost" onClick={s.markAllNotifRead} disabled={nonLues === 0}>Tout marquer lu</button>
-          <button className="btn btn-ghost danger" onClick={s.clearNotifs} disabled={s.notifications.length === 0}>Vider</button>
+          {s.isAdmin && (
+            <button className="btn btn-ghost danger" onClick={s.clearNotifs} disabled={s.notifications.length === 0}>Vider</button>
+          )}
         </div>
       </div>
 
-      {s.notifications.length === 0 ? (
+      {visibles.length === 0 ? (
         <Empty icon="🔔">Aucune notification.</Empty>
       ) : (
         <div className="list">
-          {s.notifications.map((n) => (
+          {visibles.map((n) => (
             <div key={n.id} className={`list-item notif ${n.lu ? '' : 'unread'}`} onClick={() => s.markNotifRead(n.id)}>
               <div className="avatar">{ICONS[n.type] || ICONS.info}</div>
               <div className="list-main">
@@ -48,8 +53,9 @@ export default function Notifications() {
       )}
 
       <p className="muted small">
-        En application installée (PWA), les notifications système sont utilisées quand l’autorisation est accordée.
-        En mode connecté (Supabase/Firebase), ces mêmes notifications deviennent des push multi-appareils.
+        {s.isAdmin
+          ? 'Vous voyez toutes les notifications du club (bureau + adhérents).'
+          : 'Vous voyez vos notifications personnelles et les actualités du club.'}
       </p>
     </div>
   )

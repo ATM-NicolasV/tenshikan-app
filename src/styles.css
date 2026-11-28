@@ -296,3 +296,41 @@ input:focus, select:focus, textarea:focus {
 @media (min-width: 821px) {
   .burger { display: none; }
 }
+
+/* ---------- connexion ---------- */
+.login-wrap {
+  min-height: 100vh; display: flex; align-items: center; justify-content: center;
+  padding: 20px;
+  background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 55%, #3b82f6 100%);
+}
+.login-card {
+  background: var(--carte); border-radius: 20px; padding: 28px 24px;
+  width: 100%; max-width: 420px; box-shadow: 0 24px 60px rgba(15, 23, 42, .35);
+}
+.login-brand { text-align: center; margin-bottom: 18px; }
+.login-brand h1 { font-size: 1.3rem; margin: 10px 0 2px; }
+.brand-badge.big { font-size: 1.2rem; padding: 10px 14px; border-radius: 12px; display: inline-block; }
+.login-error { color: var(--rouge); font-size: .85rem; margin: 4px 0; }
+.login-demo { margin-top: 18px; border-top: 1px solid var(--bord); padding-top: 14px; }
+.demo-row { display: flex; gap: 8px; flex-wrap: wrap; margin: 8px 0; }
+.btn.full { width: 100%; margin-top: 8px; }
+
+/* ---------- barre utilisateur ---------- */
+.user-chip {
+  display: flex; align-items: center; gap: 8px;
+  border: 1px solid var(--bord); border-radius: 999px; padding: 4px 6px 4px 4px;
+}
+.user-avatar { font-size: 1.1rem; }
+.user-name { font-size: .85rem; font-weight: 600; max-width: 130px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+/* ---------- espace adhérent ---------- */
+.portal-head { display: flex; gap: 16px; align-items: center; }
+.portal-head-main { flex: 1; min-width: 200px; }
+.portal-head-main h2 { margin: 0; }
+.portal-head-main .list-badges { margin-top: 8px; }
+.role-select { width: auto; padding: 6px 8px; font-size: .82rem; }
+
+@media (max-width: 640px) {
+  .user-name { display: none; }
+  .portal-head { flex-direction: column; align-items: flex-start; }
+}

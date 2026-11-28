@@ -107,6 +107,9 @@ function MemberDetail({ id, onClose }) {
       {m.notes && <p className="muted small">📝 {m.notes}</p>}
 
       <div className="form-actions">
+        {!s.users.some((u) => u.memberId === id) && (
+          <button className="btn btn-ghost" onClick={() => s.createAccountForMember(id)}>🔑 Créer un compte adhérent</button>
+        )}
         <button className="btn btn-ghost" onClick={() => setShowFiche(true)}>🖨️ Fiche d’inscription</button>
         <button
           className="btn btn-danger"

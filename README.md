@@ -2,6 +2,23 @@
 
 Application web progressive (PWA) pour gérer un club : adhérents, licences, paiements, certificats médicaux, fiche d'inscription, chat, actualités et notifications.
 
+## Comptes & rôles
+
+Deux rôles gérés depuis la page **Utilisateurs** (réservée au Bureau) :
+
+| Rôle | Accès |
+|---|---|
+| 🛡️ **Bureau (admin)** | Gestion complète : adhérents, licences, paiements, certificats, inscriptions, news, chat, notifications, utilisateurs & rôles |
+| 🙋 **Adhérent** | Espace personnel : mes informations (modifiables), ma licence, réinscription saison suivante, mes paiements (+ déclaration de paiement), mon certificat, ma fiche d'inscription imprimable, news (lecture), chat, notifications personnelles |
+
+Comptes de démonstration :
+- `bureau@club.fr` / `admin` — Bureau
+- `lea.martin@mail.fr` / `demo` — Adhérent (un compte existe pour chaque adhérent, mot de passe `demo`)
+
+L'écran de connexion propose des boutons de connexion démo. Depuis la fiche d'un adhérent, le Bureau peut créer un compte adhérent en un clic. Les notifications sont scopées : personnelles pour l'adhérent, globales pour le Bureau. Le canal chat `#Bureau` est visible uniquement du Bureau.
+
+> ⚠️ Mode démo : l'authentification est locale (hash simple en `localStorage`), sans sécurité réelle. Brancher Supabase Auth pour la production.
+
 ## Fonctionnalités
 
 - **Tableau de bord** : KPIs (adhérents, licences validées, recettes, impayés) + alertes automatiques (certificats expirés/expirants, paiements en attente, licences à valider).
@@ -17,7 +34,7 @@ Application web progressive (PWA) pour gérer un club : adhérents, licences, pa
 
 ## Données
 
-Mode démo autonome : toutes les données sont stockées localement dans le navigateur (`localStorage`, clé `club-manager-state-v1`). Un jeu de données de démonstration est chargé au premier lancement ; bouton « Réinitialiser les données » dans le menu latéral.
+Mode démo autonome : toutes les données sont stockées localement dans le navigateur (`localStorage`, clé `club-manager-state-v2`). Un jeu de données de démonstration est chargé au premier lancement ; bouton « Réinitialiser les données » dans le menu latéral.
 
 ## Démarrer
 

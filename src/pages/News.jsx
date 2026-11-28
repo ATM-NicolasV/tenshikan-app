@@ -21,7 +21,9 @@ export default function News() {
     <div className="page">
       <div className="page-head">
         <h2>📰 Actualités</h2>
-        <button className="btn" onClick={() => setAdding(!adding)}>{adding ? 'Fermer' : '+ Publier'}</button>
+        {s.isAdmin && (
+          <button className="btn" onClick={() => setAdding(!adding)}>{adding ? 'Fermer' : '+ Publier'}</button>
+        )}
       </div>
 
       {adding && (
@@ -53,7 +55,9 @@ export default function News() {
                 <p>{n.contenu}</p>
                 <div className="news-foot">
                   <span className="muted small">{n.auteur} — {fmtDate(n.date)}</span>
-                  <button className="icon-btn" onClick={() => s.deleteNews(n.id)} aria-label="Supprimer">🗑️</button>
+                  {s.isAdmin && (
+                    <button className="icon-btn" onClick={() => s.deleteNews(n.id)} aria-label="Supprimer">🗑️</button>
+                  )}
                 </div>
               </article>
             ))}

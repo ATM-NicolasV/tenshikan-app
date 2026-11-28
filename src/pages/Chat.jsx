@@ -25,7 +25,7 @@ export default function Chat() {
       <h2>💬 Chat du club</h2>
 
       <div className="chip-row">
-        {s.channels.map((c) => (
+        {s.channels.filter((c) => s.isAdmin || c.id !== 'bureau').map((c) => (
           <button key={c.id} className={`chip ${channelId === c.id ? 'active' : ''}`} onClick={() => setChannelId(c.id)}>
             # {c.nom}
           </button>
