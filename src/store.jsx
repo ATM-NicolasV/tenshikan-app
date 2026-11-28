@@ -94,16 +94,17 @@ function seed() {
 
 function load() {
   try {
+    const base = seed()
     const raw = localStorage.getItem(STORAGE_KEY)
-    if (raw) return JSON.parse(raw)
+    if (raw) {
+      const s = JSON.parse(raw)
+      return { ...base, ...s, settings: { ...base.settings, ...s.settings }, modelesPerso: s.modelesPerso || [] }
+    }
     const old = localStorage.getItem('club-manager-state-v1')
     if (old) {
       const s = JSON.parse(old)
-      const base = seed()
       return { ...base, ...s, settings: { ...base.settings, ...s.settings }, modelesPerso: s.modelesPerso || [], session: null, users: base.users }
     }
-    const s = JSON.parse(raw)
-    return { ...s, settings: { ...seed().settings, ...s.settings }, modelesPerso: s.modelesPerso || [] }
   } catch { /* données corrompues : on repart du jeu de démo */ }
   return seed()
 }
