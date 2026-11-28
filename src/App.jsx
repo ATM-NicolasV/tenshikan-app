@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { Component, useEffect, useState } from 'react'
 import { StoreProvider, useStore } from './store'
 import Login from './pages/Login'
 import Dashboard from './pages/Dashboard'
@@ -150,11 +150,48 @@ function Shell() {
   )
 }
 
+class ErrorBoundary extends Component {
+  constructor(props) {
+    super(props)
+    this.state = { erreur: null }
+  }
+  static getDerivedStateFromError(erreur) {
+    return { erreur }
+  }
+  render() {
+    if (this.state.erreur) {
+      return (
+        <div className="login-wrap">
+          <div className="login-card" style={{ textAlign: 'center' }}>
+            <h1>⚠️ Une erreur est survenue</h1>
+            <p className="muted small">{String(this.state.erreur?.message || this.state.erreur)}</p>
+            <div className="demo-row" style={{ justifyContent: 'center' }}>
+              <button className="btn" onClick={() => window.location.reload()}>🔄 Recharger</button>
+              <button
+                className="btn btn-ghost danger"
+                onClick={() => {
+                  localStorage.removeItem('club-manager-state-v2')
+                  localStorage.removeItem('club-manager-state-v1')
+                  window.location.reload()
+                }}
+              >♻️ Réinitialiser les données locales</button>
+            </div>
+            <p className="muted small">La réinitialisation restaure les données de démonstration (vos données locales seront perdues).</p>
+          </div>
+        </div>
+      )
+    }
+    return this.props.children
+  }
+}
+
 export default function App() {
   return (
-    <StoreProvider>
-      <Gate />
-    </StoreProvider>
+    <ErrorBoundary>
+      <StoreProvider>
+        <Gate />
+      </StoreProvider>
+    </ErrorBoundary>
   )
 }
 

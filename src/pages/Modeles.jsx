@@ -81,7 +81,7 @@ export default function Modeles() {
   const fileRef = useRef(null)
   const [adding, setAdding] = useState(false)
   const [erreurImport, setErreurImport] = useState('')
-  const tous = [...MODELES, ...s.modelesPerso]
+  const tous = [...MODELES, ...(s.modelesPerso || [])]
   const actuel = tous.find((m) => m.id === s.settings.modeleId) || tous[0]
   const [settings, setSettings] = useState({
     clubName: s.settings.clubName, saison: s.settings.saison,
